@@ -1,0 +1,1651 @@
+```html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>যুগান্ত শাস্ত্রী (Yuganta Shastri) - কলকাতা লাইভ পঞ্জিকা ও ২০৯৯ গ্রহ গোচর এক্সপ্লোরার</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri & Noto Sans Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        bengali: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
+                    },
+                    colors: {
+                        maroon: {
+                            800: '#6b1420',
+                            900: '#4a0d15',
+                            950: '#33080e',
+                        },
+                        gold: {
+                            400: '#f5b942',
+                            500: '#d9910d',
+                            600: '#b37205',
+                        },
+                        cream: {
+                            50: '#fffdfa',
+                            100: '#fef9ee',
+                            200: '#faeed4',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+            background-color: #fef9ee;
+            color: #2d1810;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #faeed4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b37205;
+            border-radius: 4px;
+        }
+        .pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.97); box-shadow: 0 0 0 0 rgba(217, 145, 13, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(217, 145, 13, 0); }
+            100% { transform: scale(0.97); box-shadow: 0 0 0 0 rgba(217, 145, 13, 0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-cream-100">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-maroon-950 via-maroon-900 to-maroon-800 text-cream-50 shadow-lg border-b-4 border-gold-500 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 py-3 sm:py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="flex items-center gap-3 text-center sm:text-left">
+                <div class="w-12 h-12 rounded-full bg-gold-500/20 border-2 border-gold-400 flex items-center justify-center shrink-0">
+                    <span class="text-2xl text-gold-400 font-bold">ॐ</span>
+                </div>
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-bold tracking-wide text-gold-400 leading-tight">
+                        যুগান্ত শাস্ত্রী <span class="text-sm sm:text-base font-normal text-cream-200 hidden md:inline">(Yuganta Shastri)</span>
+                    </h1>
+                    <p class="text-xs sm:text-sm text-cream-200 flex items-center justify-center sm:justify-start gap-1">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-400"></i>
+                        কলকাতা লাইভ পঞ্জিকা, নক্ষত্র, গোচর ও ২০৯৯+ ভয়েস অ্যাসিস্ট্যান্ট (22.57° N, 88.36° E)
+                    </p>
+                </div>
+            </div>
+
+            <!-- Live IST Clock -->
+            <div class="bg-maroon-950/60 border border-gold-500/40 rounded-xl px-4 py-2 text-center min-w-[210px]">
+                <div id="live-date" class="text-xs text-gold-400 font-medium">--</div>
+                <div id="live-time" class="text-xl sm:text-2xl font-bold tracking-wider text-white tabular-nums">--:--:--</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
+
+        <!-- Voice Assistant Control Panel -->
+        <section class="bg-white rounded-2xl shadow-md border border-gold-500/30 p-4 sm:p-6">
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-5">
+                <div class="space-y-1 flex-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <i data-lucide="volume-2" class="w-6 h-6 text-maroon-800"></i>
+                        <h2 class="text-xl font-bold text-maroon-900">হ্যান্ডস-ফ্রি বাংলা ভয়েস অ্যাসিস্ট্যান্ট</h2>
+                        <span id="voice-status-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-gray-200 text-gray-700 font-semibold">বন্ধ আছে</span>
+                    </div>
+                    <p class="text-sm text-gray-600">
+                        একবার চালু করলে কোনো হাত লাগানো ছাড়াই নির্দিষ্ট সময় অন্তর <strong>লগ্ন, চন্দ্র রাশি, নক্ষত্র, তিথি ও যোগ</strong>-এর আপডেট বাংলায় বলে দেবে।
+                    </p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
+                    <button id="toggle-voice-btn" class="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-gradient-to-r from-maroon-900 to-maroon-800 hover:from-maroon-800 hover:to-maroon-900 text-white font-semibold px-5 py-3 rounded-xl shadow-md transition-all active:scale-95">
+                        <i data-lucide="play-circle" class="w-5 h-5 text-gold-400"></i>
+                        <span>ভয়েস আপডেট চালু করুন</span>
+                    </button>
+
+                    <button id="speak-now-btn" class="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-600 text-maroon-950 font-bold px-4 py-3 rounded-xl shadow-sm transition-all active:scale-95">
+                        <i data-lucide="mic" class="w-5 h-5"></i>
+                        <span>এখনই বলুন</span>
+                    </button>
+
+                    <button id="test-voice-btn" class="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-cream-100 hover:bg-cream-200 text-maroon-900 border border-gold-500/50 font-semibold px-4 py-3 rounded-xl shadow-sm transition-all active:scale-95">
+                        <i data-lucide="bell-ring" class="w-4 h-4 text-gold-600"></i>
+                        <span>ভয়েস টেস্ট করুন</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Voice Selector & Options Bar -->
+            <div class="mt-5 pt-4 border-t border-cream-200 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-sm items-center">
+                <div class="flex flex-col gap-1">
+                    <label for="voice-select" class="text-xs font-semibold text-maroon-900 flex items-center gap-1">
+                        <i data-lucide="languages" class="w-3.5 h-3.5 text-gold-600"></i>
+                        ভয়েস নির্বাচন করুন (Voice Selector):
+                    </label>
+                    <select id="voice-select" class="bg-cream-50 border border-gold-500/40 rounded-lg px-2.5 py-2 text-maroon-900 font-medium text-xs focus:outline-none focus:ring-2 focus:ring-gold-500 truncate">
+                        <option value="">স্বয়ংক্রিয় (বাংলা / ভারতীয়)</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <label for="interval-select" class="text-xs font-semibold text-maroon-900 flex items-center gap-1">
+                        <i data-lucide="timer" class="w-3.5 h-3.5 text-gold-600"></i>
+                        আপডেটের বিরতি:
+                    </label>
+                    <select id="interval-select" class="bg-cream-50 border border-gold-500/40 rounded-lg px-2.5 py-2 text-maroon-900 font-semibold text-xs focus:outline-none focus:ring-2 focus:ring-gold-500">
+                        <option value="1">১ মিনিট (টেস্ট)</option>
+                        <option value="15">১৫ মিনিট</option>
+                        <option value="30">৩০ মিনিট</option>
+                        <option value="60" selected>১ ঘণ্টা</option>
+                        <option value="120">২ ঘণ্টা</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                    <label class="flex items-center gap-2 cursor-pointer select-none text-xs font-medium text-gray-800">
+                        <input type="checkbox" id="chime-toggle" checked class="w-4 h-4 accent-maroon-900 rounded">
+                        <span>ভয়েসের আগে মৃদু ঘণ্টা/চিম বাজান</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer select-none text-xs font-medium text-gray-800">
+                        <input type="checkbox" id="wakelock-toggle" class="w-4 h-4 accent-maroon-900 rounded">
+                        <span>স্ক্রিন চালু রাখুন (Wake Lock)</span>
+                    </label>
+                </div>
+
+                <div class="flex items-center justify-between md:justify-end gap-2 bg-maroon-900/5 px-4 py-2.5 rounded-xl border border-maroon-900/10">
+                    <span class="text-xs text-gray-700 font-medium">পরবর্তী আপডেট:</span>
+                    <span id="next-update-timer" class="font-bold text-maroon-900 tabular-nums text-lg">--:--</span>
+                </div>
+            </div>
+
+            <!-- Live Audio / Preview Notice -->
+            <div class="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 flex items-start gap-2.5">
+                <i data-lucide="info" class="w-4 h-4 text-amber-700 shrink-0 mt-0.5"></i>
+                <div class="space-y-1">
+                    <p class="font-semibold">প্রিভিউতে আওয়াজ না শোনা গেলে করণীয় (Auto-Resume Guidance):</p>
+                    <p class="text-amber-800 leading-relaxed">
+                        অনেক সময় এডিটরের প্রিভিউ উইন্ডো (Iframe) ব্রাউজারের অডিও ব্লক করে রাখে। প্রথমে <strong>"ভয়েস টেস্ট করুন"</strong> চাপুন। আওয়াজ না এলে ফাইলটি সেভ করে সরাসরি <strong>Google Chrome</strong> বা <strong>Microsoft Edge</strong> ব্রাউজারে খুলুন (অথবা মোবাইলে <strong>Add to Home screen</strong> করে ইনস্টল করুন)। ট্যাব পরিবর্তন করলে অটো-রিজিউম সক্রিয় থাকে।
+                    </p>
+                </div>
+            </div>
+
+            <!-- Dynamic Speech Feedback Box -->
+            <div id="speech-feedback" class="hidden mt-3 bg-maroon-950 text-cream-50 rounded-xl px-4 py-2.5 text-xs flex items-center gap-2">
+                <i data-lucide="radio" class="w-4 h-4 text-gold-400 animate-pulse shrink-0"></i>
+                <span id="speech-feedback-text">ভয়েস চলছে...</span>
+            </div>
+        </section>
+
+        <!-- Primary Cards Grid (5 Cards) -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+            <!-- 1. Lagna Card -->
+            <div class="bg-white rounded-2xl shadow-sm border-2 border-gold-500/50 p-4 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-16 h-16 bg-gold-400/15 rounded-bl-full -mr-3 -mt-3"></div>
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-maroon-800 bg-gold-400/20 px-2 py-0.5 rounded-full">বর্তমান লগ্ন</span>
+                        <i data-lucide="compass" class="w-4 h-4 text-gold-600"></i>
+                    </div>
+                    <h3 id="lagna-name" class="text-2xl font-bold text-maroon-950 my-1">-- লগ্ন</h3>
+                    <div class="text-xs text-gray-600 space-y-1 mt-2">
+                        <div class="flex justify-between"><span>শুরু:</span><span id="lagna-start" class="font-semibold text-gray-900">--:--</span></div>
+                        <div class="flex justify-between"><span>শেষ:</span><span id="lagna-end" class="font-semibold text-maroon-800">--:--</span></div>
+                        <div class="flex justify-between"><span>ডিগ্রি:</span><span id="lagna-deg" class="font-semibold text-gray-700">--°</span></div>
+                    </div>
+                </div>
+                <div class="mt-3 pt-2.5 border-t border-cream-200">
+                    <div class="flex justify-between text-[11px] font-medium text-gray-600 mb-1">
+                        <span>অগ্রগতি</span>
+                        <span id="lagna-remaining" class="text-maroon-800 font-bold">বাকি: -- মি.</span>
+                    </div>
+                    <div class="w-full bg-cream-200 rounded-full h-2 overflow-hidden">
+                        <div id="lagna-progress" class="bg-gradient-to-r from-gold-500 to-maroon-800 h-2 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Chandra Rashi Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gold-500/30 p-4 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-16 h-16 bg-maroon-800/5 rounded-bl-full -mr-3 -mt-3"></div>
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-maroon-800 bg-maroon-800/10 px-2 py-0.5 rounded-full">চন্দ্র রাশি</span>
+                        <i data-lucide="moon" class="w-4 h-4 text-maroon-800"></i>
+                    </div>
+                    <h3 id="rashi-name" class="text-2xl font-bold text-maroon-950 my-1">-- রাশি</h3>
+                    <p id="rashi-end-text" class="text-xs text-gray-700 mt-2 leading-relaxed">
+                        থাকবে: <span class="font-bold text-maroon-800">--</span> পর্যন্ত
+                    </p>
+                </div>
+                <div class="mt-3 pt-2.5 border-t border-cream-200 text-xs text-gray-600 flex justify-between">
+                    <span>চন্দ্রের অবস্থান:</span>
+                    <span id="moon-deg" class="font-semibold text-gray-800">--°</span>
+                </div>
+            </div>
+
+            <!-- 3. Nakshatra Card -->
+            <div class="bg-white rounded-2xl shadow-sm border-2 border-maroon-800/30 p-4 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-16 h-16 bg-maroon-900/10 rounded-bl-full -mr-3 -mt-3"></div>
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span id="nakshatra-num-badge" class="text-[11px] font-bold uppercase tracking-wider text-white bg-maroon-800 px-2 py-0.5 rounded-full">নক্ষত্র #--</span>
+                        <i data-lucide="star" class="w-4 h-4 text-gold-600"></i>
+                    </div>
+                    <h3 id="nakshatra-name" class="text-2xl font-bold text-maroon-950 my-1">--</h3>
+                    <div class="text-xs text-gray-600 space-y-1 mt-2">
+                        <div class="flex justify-between"><span>শুরু:</span><span id="nakshatra-start" class="font-semibold text-gray-900">--</span></div>
+                        <div class="flex justify-between"><span>শেষ:</span><span id="nakshatra-end" class="font-semibold text-maroon-800">--</span></div>
+                    </div>
+                </div>
+                <div class="mt-3 pt-2.5 border-t border-cream-200 text-xs text-gray-600 flex justify-between items-center">
+                    <span>বর্তমান পাদ:</span>
+                    <span id="nakshatra-pada" class="font-bold text-maroon-900 bg-gold-400/25 px-2 py-0.5 rounded-md">-- পাদ</span>
+                </div>
+            </div>
+
+            <!-- 4. Tithi Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gold-500/30 p-4 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-16 h-16 bg-gold-400/10 rounded-bl-full -mr-3 -mt-3"></div>
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span id="paksha-badge" class="text-[11px] font-bold uppercase tracking-wider text-gold-600 bg-gold-500/15 px-2 py-0.5 rounded-full">-- পক্ষ</span>
+                        <i data-lucide="sparkles" class="w-4 h-4 text-gold-600"></i>
+                    </div>
+                    <h3 id="tithi-name" class="text-2xl font-bold text-maroon-950 my-1">--</h3>
+                    <div class="text-xs text-gray-600 space-y-1 mt-2">
+                        <div class="flex justify-between"><span>শুরু:</span><span id="tithi-start" class="font-semibold text-gray-900">--</span></div>
+                        <div class="flex justify-between"><span>শেষ:</span><span id="tithi-end" class="font-semibold text-maroon-800">--</span></div>
+                    </div>
+                </div>
+                <div class="mt-3 pt-2.5 border-t border-cream-200 text-xs text-gray-600 flex justify-between">
+                    <span>অয়নংশ (লাহিড়ী):</span>
+                    <span id="ayanamsha-val" class="font-semibold text-gray-800">--°</span>
+                </div>
+            </div>
+
+            <!-- 5. Yoga Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gold-500/30 p-4 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-16 h-16 bg-maroon-800/5 rounded-bl-full -mr-3 -mt-3"></div>
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-maroon-800 bg-maroon-800/10 px-2 py-0.5 rounded-full">বর্তমান যোগ</span>
+                        <i data-lucide="sun-medium" class="w-4 h-4 text-gold-600"></i>
+                    </div>
+                    <h3 id="yoga-name" class="text-2xl font-bold text-maroon-950 my-1">-- যোগ</h3>
+                    <div class="text-xs text-gray-600 space-y-1 mt-2">
+                        <div class="flex justify-between"><span>শুরু:</span><span id="yoga-start" class="font-semibold text-gray-900">--</span></div>
+                        <div class="flex justify-between"><span>শেষ:</span><span id="yoga-end" class="font-semibold text-maroon-800">--</span></div>
+                    </div>
+                </div>
+                <div class="mt-3 pt-2.5 border-t border-cream-200 text-xs text-gray-600 flex justify-between">
+                    <span>সূর্যের রাশি:</span>
+                    <span id="sun-rashi" class="font-semibold text-gray-800">--</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- East Indian Chart & Planetary Positions Grid -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- East Indian Style Chart -->
+            <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-gold-500/30 p-5 flex flex-col items-center">
+                <div class="w-full flex items-center justify-between mb-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-maroon-900">পূর্ব-ভারতীয় কুষ্ঠি ছক (আজকের গোচর)</h2>
+                        <p class="text-xs text-gray-500">কলকাতার বর্তমান মুহূর্তের লগ্ন ও নবগ্রহের অবস্থান</p>
+                    </div>
+                    <span class="text-xs bg-cream-100 border border-gold-400/50 text-maroon-900 px-2.5 py-1 rounded-lg font-semibold">লাইভ</span>
+                </div>
+
+                <div class="w-full max-w-[360px] aspect-square">
+                    <svg id="east-indian-chart" viewBox="0 0 360 360" class="w-full h-full bg-cream-50 rounded-lg border-2 border-maroon-900 shadow-inner">
+                        <rect x="2" y="2" width="356" height="356" fill="#fffdfa" stroke="#4a0d15" stroke-width="2.5"/>
+                        <line x1="2" y1="120" x2="358" y2="120" stroke="#4a0d15" stroke-width="2"/>
+                        <line x1="2" y1="240" x2="358" y2="240" stroke="#4a0d15" stroke-width="2"/>
+                        <line x1="120" y1="2" x2="120" y2="358" stroke="#4a0d15" stroke-width="2"/>
+                        <line x1="240" y1="2" x2="240" y2="358" stroke="#4a0d15" stroke-width="2"/>
+                        <line x1="2" y1="2" x2="120" y2="120" stroke="#4a0d15" stroke-width="1.5"/>
+                        <line x1="358" y1="2" x2="240" y2="120" stroke="#4a0d15" stroke-width="1.5"/>
+                        <line x1="358" y1="358" x2="240" y2="240" stroke="#4a0d15" stroke-width="1.5"/>
+                        <line x1="2" y1="358" x2="120" y2="240" stroke="#4a0d15" stroke-width="1.5"/>
+
+                        <g id="chart-highlights"></g>
+
+                        <rect x="121" y="121" width="118" height="118" fill="#fef9ee"/>
+                        <text x="180" y="165" text-anchor="middle" fill="#6b1420" font-size="16" font-weight="bold">যুগান্ত শাস্ত্রী</text>
+                        <text x="180" y="186" text-anchor="middle" fill="#b37205" font-size="12" font-weight="600">কলকাতা গোচর ছক</text>
+                        <text id="chart-center-time" x="180" y="206" text-anchor="middle" fill="#4a0d15" font-size="11">--:--</text>
+
+                        <g id="chart-rashis"></g>
+                    </svg>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4 mt-4 text-xs font-semibold">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-gold-400/40 border border-gold-500 inline-block"></span>
+                        <span class="text-maroon-900">লগ্ন ঘর</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-maroon-800 font-bold">(ব)</span>
+                        <span class="text-gray-700">= বক্রী গ্রহ</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Planetary Positions Table -->
+            <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-gold-500/30 p-5 flex flex-col">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-maroon-900">আজকের গ্রহগত অবস্থান (গোচর)</h2>
+                        <p class="text-xs text-gray-500">কলকাতার বর্তমান সময়ের লগ্ন ও নবগ্রহের লাহিড়ী অবস্থান</p>
+                    </div>
+                    <i data-lucide="orbit" class="w-5 h-5 text-gold-600"></i>
+                </div>
+
+                <div class="overflow-x-auto flex-grow">
+                    <table class="w-full text-sm text-left border-collapse">
+                        <thead>
+                            <tr class="bg-maroon-900 text-cream-50">
+                                <th class="py-2.5 px-3 rounded-tl-lg font-semibold">গ্রহ</th>
+                                <th class="py-2.5 px-3 font-semibold">রাশি</th>
+                                <th class="py-2.5 px-3 font-semibold">ডিগ্রি ও কলা</th>
+                                <th class="py-2.5 px-3 font-semibold">নক্ষত্র ও সংখ্যা</th>
+                                <th class="py-2.5 px-3 font-semibold text-center">পাদ</th>
+                                <th class="py-2.5 px-3 rounded-tr-lg font-semibold text-center">গতি/অবস্থা</th>
+                            </tr>
+                        </thead>
+                        <tbody id="planets-table-body" class="divide-y divide-cream-200"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Unlimited Transit Explorer (1900 - 2099+) -->
+        <section id="transit-explorer" class="bg-white rounded-2xl shadow-md border-2 border-gold-500/40 p-5 sm:p-6 space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-cream-200 pb-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <i data-lucide="telescope" class="w-6 h-6 text-maroon-800"></i>
+                        <h2 class="text-xl sm:text-2xl font-bold text-maroon-900">
+                            আনলিমিটেড গ্রহ গোচর, নক্ষত্র পরিবর্তন ও বক্রী/মার্গী এক্সপ্লোরার (১৯০০–২০৯৯+)
+                        </h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-gray-600 mt-1">
+                        যেকোনো গ্রহ বেছে নিন এবং ২০৩০, ২০৫০, ২০৭৫ বা ২০৯৯ পর্যন্ত কোন তারিখে ও কটার সময় (IST) নক্ষত্র/রাশি বদলাচ্ছে এবং কত ডিগ্রিতে বক্রী বা মার্গী হচ্ছে তা দেখুন।
+                    </p>
+                </div>
+                <button id="speak-planet-btn" class="flex items-center justify-center gap-2 bg-maroon-900 hover:bg-maroon-800 text-gold-400 font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-sm transition-all active:scale-95 shrink-0">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                    <span>নির্বাচিত গ্রহের আপডেট শুনুন</span>
+                </button>
+            </div>
+
+            <!-- Controls Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+                <div class="flex flex-col gap-1">
+                    <label for="explorer-planet" class="text-xs font-bold text-maroon-900">গ্রহ নির্বাচন করুন</label>
+                    <select id="explorer-planet" class="bg-cream-50 border border-gold-500/50 rounded-xl px-3 py-2.5 text-sm font-bold text-maroon-950 focus:outline-none focus:ring-2 focus:ring-gold-500">
+                        <option value="saturn" selected>শনি (Saturn)</option>
+                        <option value="jupiter">বৃহস্পতি (Jupiter)</option>
+                        <option value="mars">মঙ্গল (Mars)</option>
+                        <option value="venus">শুক্র (Venus)</option>
+                        <option value="mercury">বুধ (Mercury)</option>
+                        <option value="rahu">রাহু (Rahu)</option>
+                        <option value="ketu">কেতু (Ketu)</option>
+                        <option value="sun">রবি (Sun)</option>
+                        <option value="moon">চন্দ্র (Moon)</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <label for="explorer-start-date" class="text-xs font-bold text-maroon-900">শুরুর তারিখ (IST)</label>
+                    <input type="date" id="explorer-start-date" min="1900-01-01" max="2200-12-31" class="bg-cream-50 border border-gold-500/50 rounded-xl px-3 py-2 text-sm font-semibold text-maroon-950 focus:outline-none focus:ring-2 focus:ring-gold-500">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <label for="explorer-start-time" class="text-xs font-bold text-maroon-900">শুরুর সময় (IST)</label>
+                    <input type="time" id="explorer-start-time" value="00:00" class="bg-cream-50 border border-gold-500/50 rounded-xl px-3 py-2 text-sm font-semibold text-maroon-950 focus:outline-none focus:ring-2 focus:ring-gold-500">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <label for="explorer-end-year" class="text-xs font-bold text-maroon-900">লক্ষ্য সাল (Horizon)</label>
+                    <select id="explorer-end-year" class="bg-cream-50 border border-gold-500/50 rounded-xl px-3 py-2.5 text-sm font-semibold text-maroon-950 focus:outline-none focus:ring-2 focus:ring-gold-500">
+                        <option value="2028">২০২৮ পর্যন্ত</option>
+                        <option value="2030">২০৩০ পর্যন্ত</option>
+                        <option value="2050">২০৫০ পর্যন্ত</option>
+                        <option value="2075">২০৭৫ পর্যন্ত</option>
+                        <option value="2099" selected>২০৯৯ পর্যন্ত</option>
+                    </select>
+                </div>
+
+                <button id="run-explorer-btn" class="bg-maroon-800 hover:bg-maroon-900 text-white font-bold py-2.5 px-4 rounded-xl text-sm shadow-sm transition-all active:scale-95 flex items-center justify-center gap-1.5">
+                    <i data-lucide="search" class="w-4 h-4 text-gold-400"></i>
+                    <span>গণনা করুন</span>
+                </button>
+
+                <button id="next-event-jump-btn" class="bg-gold-500 hover:bg-gold-600 text-maroon-950 font-bold py-2.5 px-4 rounded-xl text-sm shadow-sm transition-all active:scale-95 flex items-center justify-center gap-1.5">
+                    <i data-lucide="skip-forward" class="w-4 h-4"></i>
+                    <span>পরবর্তী ইভেন্টে যান</span>
+                </button>
+            </div>
+
+            <!-- Quick Jump Year Pills -->
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="font-bold text-maroon-900 mr-1">দ্রুত ঝাঁপ (Quick Jump):</span>
+                <button data-jump-year="2026" class="jump-year-btn px-3 py-1 rounded-lg bg-cream-100 hover:bg-gold-400/30 border border-gold-500/40 font-semibold text-maroon-900">২০২৬</button>
+                <button data-jump-year="2030" class="jump-year-btn px-3 py-1 rounded-lg bg-cream-100 hover:bg-gold-400/30 border border-gold-500/40 font-semibold text-maroon-900">২০৩০</button>
+                <button data-jump-year="2050" class="jump-year-btn px-3 py-1 rounded-lg bg-cream-100 hover:bg-gold-400/30 border border-gold-500/40 font-semibold text-maroon-900">২০৫০</button>
+                <button data-jump-year="2075" class="jump-year-btn px-3 py-1 rounded-lg bg-cream-100 hover:bg-gold-400/30 border border-gold-500/40 font-semibold text-maroon-900">২০৭৫</button>
+                <button data-jump-year="2099" class="jump-year-btn px-3 py-1 rounded-lg bg-maroon-900 text-gold-400 font-bold">২০৯৯</button>
+            </div>
+
+            <!-- Selected Planet Snapshot Card -->
+            <div id="planet-snapshot-card" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 bg-cream-50 border border-gold-500/40 rounded-2xl p-4">
+                <div>
+                    <div class="text-xs font-semibold text-gray-500">নির্বাচিত সময়ে অবস্থান</div>
+                    <div id="snap-current" class="text-xl font-bold text-maroon-950 mt-0.5">--</div>
+                    <div id="snap-motion" class="text-xs font-semibold text-maroon-800 mt-0.5">--</div>
+                </div>
+                <div>
+                    <div class="text-xs font-semibold text-gray-500">পরবর্তী নক্ষত্র পরিবর্তন</div>
+                    <div id="snap-next-nak" class="text-sm font-bold text-maroon-900 mt-0.5">--</div>
+                    <div id="snap-next-nak-time" class="text-xs text-gray-600 mt-0.5">--</div>
+                </div>
+                <div>
+                    <div class="text-xs font-semibold text-gray-500">পরবর্তী রাশি পরিবর্তন</div>
+                    <div id="snap-next-rashi" class="text-sm font-bold text-maroon-900 mt-0.5">--</div>
+                    <div id="snap-next-rashi-time" class="text-xs text-gray-600 mt-0.5">--</div>
+                </div>
+                <div>
+                    <div class="text-xs font-semibold text-gray-500">পরবর্তী বক্রী / মার্গী স্টেশন</div>
+                    <div id="snap-next-station" class="text-sm font-bold text-maroon-900 mt-0.5">--</div>
+                    <div id="snap-next-station-time" class="text-xs text-gray-600 mt-0.5">--</div>
+                </div>
+            </div>
+
+            <!-- Filter Tabs & Status -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-2" id="explorer-filters">
+                    <button data-filter="ALL" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-bold bg-maroon-900 text-gold-400">সব ইভেন্ট</button>
+                    <button data-filter="NAKSHATRA" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-bold bg-cream-100 text-maroon-900 border border-gold-500/40">নক্ষত্র পরিবর্তন</button>
+                    <button data-filter="RASHI" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-bold bg-cream-100 text-maroon-900 border border-gold-500/40">রাশি পরিবর্তন</button>
+                    <button data-filter="STATION" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-bold bg-cream-100 text-maroon-900 border border-gold-500/40">বক্রী / মার্গী</button>
+                </div>
+                <div id="explorer-status" class="text-xs font-semibold text-gray-600">প্রস্তুত</div>
+            </div>
+
+            <!-- Events Table -->
+            <div class="overflow-x-auto rounded-xl border border-gold-500/30">
+                <table class="w-full text-sm text-left border-collapse">
+                    <thead>
+                        <tr class="bg-maroon-900 text-cream-50">
+                            <th class="py-3 px-3 font-semibold">ঘটনা / ধরণ</th>
+                            <th class="py-3 px-3 font-semibold">ভারতীয় সময় (IST — কলকাতা)</th>
+                            <th class="py-3 px-3 font-semibold">পূর্ব → পরবর্তী</th>
+                            <th class="py-3 px-3 font-semibold">নিরায়ন ডিগ্রি</th>
+                            <th class="py-3 px-3 font-semibold">স্থায়িত্ব / পরবর্তী ইভেন্ট পর্যন্ত</th>
+                        </tr>
+                    </thead>
+                    <tbody id="explorer-table-body" class="divide-y divide-cream-200 bg-white">
+                        <tr><td colspan="5" class="py-8 text-center text-gray-500">গণনা করা হচ্ছে...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination & Endless Extension -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div id="explorer-shown-count" class="text-xs text-gray-600 font-medium"></div>
+                <div class="flex flex-wrap gap-2">
+                    <button id="load-more-events-btn" class="hidden bg-cream-100 hover:bg-cream-200 text-maroon-900 border border-gold-500/50 font-bold px-4 py-2 rounded-xl text-xs transition-all">
+                        আরও লোড করুন (Load More)
+                    </button>
+                    <button id="extend-horizon-btn" class="bg-maroon-900 hover:bg-maroon-800 text-gold-400 font-bold px-4 py-2 rounded-xl text-xs transition-all">
+                        আরও ১০ বছর যোগ করুন (+10 Years)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Today's Lagna Schedule Table -->
+        <section class="bg-white rounded-2xl shadow-sm border border-gold-500/30 p-5 flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h2 class="text-lg font-bold text-maroon-900">আজকের লগ্নের সময়সূচী (কলকাতা)</h2>
+                    <p class="text-xs text-gray-500">১২টি রাশির লগ্ন উদয় ও শেষের আনুমানিক সময় (IST)</p>
+                </div>
+                <i data-lucide="calendar-clock" class="w-5 h-5 text-gold-600"></i>
+            </div>
+
+            <div class="overflow-x-auto flex-grow">
+                <table class="w-full text-sm text-left border-collapse">
+                    <thead>
+                        <tr class="bg-maroon-900 text-cream-50">
+                            <th class="py-2.5 px-3 rounded-tl-lg font-semibold">লগ্ন (রাশি)</th>
+                            <th class="py-2.5 px-3 font-semibold">শুরুর সময়</th>
+                            <th class="py-2.5 px-3 font-semibold">শেষের সময়</th>
+                            <th class="py-2.5 px-3 rounded-tr-lg font-semibold text-center">অবস্থা</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lagna-table-body" class="divide-y divide-cream-200"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-maroon-950 text-cream-200 py-5 mt-8 border-t border-gold-500/30">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs sm:text-sm space-y-1">
+            <p class="font-semibold text-gold-400">© ১৯০০–২০৯৯+ যুগান্ত শাস্ত্রী (Yuganta Shastri) — কলকাতা লাইভ বৈদিক পঞ্জিকা</p>
+            <p class="text-cream-200/70">লাহিড়ী অয়নাংশ ও বাইসেকশন/গোল্ডেন-সেকশন মূল-নির্ণয় ইঞ্জিন দ্বারা নির্মিত।</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // ==========================================
+        // 1. Constants & Bengali Helpers
+        // ==========================================
+        const KOLKATA_LAT = 22.5726;
+        const KOLKATA_LON = 88.3639;
+        const DEG2RAD = Math.PI / 180;
+        const RAD2DEG = 180 / Math.PI;
+
+        const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        const RASHIS_BN = [
+            "মেষ", "বৃষ", "মিথুন", "কর্কট", "সিংহ", "কন্যা",
+            "তুলা", "বৃশ্চিক", "ধনু", "মকর", "কুম্ভ", "মীন"
+        ];
+        const NAKSHATRAS_BN = [
+            "অশ্বিনী", "ভরণী", "কৃত্তিকা", "রোহিণী", "মৃগশিরা", "আর্দ্রা",
+            "পুনর্বসু", "পুষ্যা", "অশ্লেষা", "মঘা", "পূর্বফাল্গুনী", "উত্তরফাল্গুনী",
+            "হস্তা", "চিত্রা", "স্বাতী", "বিশাখা", "অনুরাধা", "জ্যেষ্ঠা",
+            "মূলা", "পূর্বাষাঢ়া", "উত্তরাষাঢ়া", "শ্রবণা", "ধনিষ্ঠা", "শতভিষা",
+            "পূর্বভাদ্রপদ", "উত্তরভাদ্রপদ", "রেবতী"
+        ];
+        const TITHIS_BN = [
+            "প্রতিপদ", "দ্বিতীয়া", "তৃতীয়া", "চতুর্থী", "পঞ্চমী",
+            "ষষ্ঠী", "সপ্তমী", "অষ্টমী", "নবমী", "দশমী",
+            "একাদশী", "দ্বাদশী", "ত্রয়োদশী", "চতুর্দশী", "পূর্ণিমা",
+            "প্রতিপদ", "দ্বিতীয়া", "তৃতীয়া", "চতুর্থী", "পঞ্চমী",
+            "ষষ্ঠী", "সপ্তমী", "অষ্টমী", "নবমী", "দশমী",
+            "একাদশী", "দ্বাদশী", "ত্রয়োদশী", "চতুর্দশী", "অমাবস্যা"
+        ];
+        const YOGAS_BN = [
+            "বিষ্কম্ভ", "প্রীতি", "আয়ুষ্মান", "সৌভাগ্য", "শোভন",
+            "অতিগণ্ড", "সুকর্মা", "ধৃতি", "শূল", "গণ্ড",
+            "বৃদ্ধি", "ধ্রুব", "ব্যাঘাত", "হর্ষণ", "বজ্র",
+            "সিদ্ধি", "ব্যতীপাত", "বরীয়ান", "পরিঘ", "শিব",
+            "সিদ্ধ", "সাধ্য", "শুভ", "শুক্ল", "ব্রহ্ম",
+            "ইন্দ্র", "বৈধৃতি"
+        ];
+        const MONTHS_BN = [
+            "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
+            "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
+        ];
+        const DAYS_BN = [
+            "রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"
+        ];
+
+        const PLANET_META_BN = {
+            saturn:  { name: 'শনি',      short: 'শনি',  canStation: true },
+            jupiter: { name: 'বৃহস্পতি', short: 'বৃহ',  canStation: true },
+            mars:    { name: 'মঙ্গল',    short: 'মঙ্গল', canStation: true },
+            venus:   { name: 'শুক্র',    short: 'শুক্র', canStation: true },
+            mercury: { name: 'বুধ',      short: 'বুধ',  canStation: true },
+            rahu:    { name: 'রাহু',     short: 'রাহু', canStation: false },
+            ketu:    { name: 'কেতু',     short: 'কেতু', canStation: false },
+            sun:     { name: 'রবি',      short: 'রবি',  canStation: false },
+            moon:    { name: 'চন্দ্র',    short: 'চন্দ্র', canStation: false }
+        };
+
+        function toBnDigits(numStr) {
+            return String(numStr).replace(/\d/g, d => BN_DIGITS[d]);
+        }
+
+        function norm360(deg) {
+            let res = deg % 360;
+            return res < 0 ? res + 360 : res;
+        }
+
+        function toKolkataDisplayDate(utcDate) {
+            const utcMs = utcDate.getTime() + (utcDate.getTimezoneOffset() * 60000);
+            return new Date(utcMs + (5.5 * 3600000));
+        }
+
+        function getKolkataNow() {
+            return toKolkataDisplayDate(new Date());
+        }
+
+        function formatTimeBN(dateObj) {
+            const h = dateObj.getHours();
+            const m = String(dateObj.getMinutes()).padStart(2, '0');
+            const ampm = h >= 12 ? (h >= 16 && h < 20 ? 'সন্ধ্যা' : (h >= 20 ? 'রাত' : 'দুপুর')) : (h < 5 ? 'ভোর' : 'সকাল');
+            const h12 = h % 12 || 12;
+            return `${ampm} ${toBnDigits(`${h12}:${m}`)}`;
+        }
+
+        function formatDateTimeShortBN(dateObj) {
+            const d = toBnDigits(dateObj.getDate());
+            const mo = MONTHS_BN[dateObj.getMonth()];
+            return `${d} ${mo}, ${formatTimeBN(dateObj)}`;
+        }
+
+        function formatFullIST(dateObj) {
+            const ist = toKolkataDisplayDate(dateObj);
+            const d = toBnDigits(String(ist.getDate()).padStart(2, '0'));
+            const mo = MONTHS_BN[ist.getMonth()];
+            const yr = toBnDigits(ist.getFullYear());
+            const day = DAYS_BN[ist.getDay()];
+            const h = String(ist.getHours()).padStart(2, '0');
+            const m = String(ist.getMinutes()).padStart(2, '0');
+            return `${d} ${mo} ${yr} (${day}) • ${toBnDigits(`${h}:${m}`)} IST`;
+        }
+
+        function formatDegMinBN(degInRashi) {
+            const deg = Math.floor(degInRashi);
+            const min = Math.floor((degInRashi - deg) * 60);
+            return `${toBnDigits(deg)}° ${toBnDigits(String(min).padStart(2, '0'))}'`;
+        }
+
+        // ==========================================
+        // 2. Astronomical & Vedic Ephemeris (1900–2099+)
+        // ==========================================
+        function getJD(dateObj) {
+            return (dateObj.getTime() / 86400000.0) + 2440587.5;
+        }
+
+        function getLahiriAyanamsha(jd) {
+            const T = (jd - 2451545.0) / 36525.0;
+            return 23.8570923 + (1.39697137 * T) + (0.0003086 * T * T);
+        }
+
+        function getObliquity(jd) {
+            const T = (jd - 2451545.0) / 36525.0;
+            return 23.4392911 - 0.0130042 * T;
+        }
+
+        function getGMST(jd) {
+            const d = jd - 2451545.0;
+            const T = d / 36525.0;
+            return norm360(280.46061837 + 360.98564736629 * d + 0.000387933 * T * T - (T * T * T) / 38710000.0);
+        }
+
+        function getSunTropical(jd) {
+            const d = jd - 2451545.0;
+            const M = norm360(357.5291 + 0.98560028 * d);
+            const C = 1.9148 * Math.sin(M * DEG2RAD) + 0.0200 * Math.sin(2 * M * DEG2RAD) + 0.0003 * Math.sin(3 * M * DEG2RAD);
+            return norm360(M + C + 102.9372 + 180);
+        }
+
+        function getMoonTropical(jd) {
+            const d = jd - 2451545.0;
+            const L = norm360(218.3164477 + 13.17639648 * d);
+            const M = norm360(134.9633964 + 13.06499295 * d);
+            const Ms = norm360(357.5291092 + 0.98560028 * d);
+            const D = norm360(297.8501921 + 12.19074912 * d);
+            const F = norm360(93.2720950 + 13.22935024 * d);
+
+            return norm360(
+                L
+                + 6.288774 * Math.sin(M * DEG2RAD)
+                + 1.274027 * Math.sin((2 * D - M) * DEG2RAD)
+                + 0.658314 * Math.sin(2 * D * DEG2RAD)
+                + 0.213618 * Math.sin(2 * M * DEG2RAD)
+                - 0.185116 * Math.sin(Ms * DEG2RAD)
+                - 0.114332 * Math.sin(2 * F * DEG2RAD)
+            );
+        }
+
+        function solveKepler(M_rad, e) {
+            let E = M_rad;
+            for (let i = 0; i < 6; i++) {
+                E = E - (E - e * Math.sin(E) - M_rad) / (1 - e * Math.cos(E));
+            }
+            return E;
+        }
+
+        function getHelioXY(jd, a, e, L0, n, wbar) {
+            const d = jd - 2451545.0;
+            const L = norm360(L0 + n * d);
+            const M = norm360(L - wbar) * DEG2RAD;
+            const E = solveKepler(M, e);
+            const xv = a * (Math.cos(E) - e);
+            const yv = a * (Math.sqrt(1 - e * e) * Math.sin(E));
+            const v = Math.atan2(yv, xv);
+            const r = Math.hypot(xv, yv);
+            const lon = v + (wbar * DEG2RAD);
+            return { x: r * Math.cos(lon), y: r * Math.sin(lon) };
+        }
+
+        function getGeoPlanetTropical(jd, planet) {
+            const earth = getHelioXY(jd, 1.00000011, 0.01671022, 100.46435, 0.98560910, 102.94719);
+            const p = getHelioXY(jd, planet.a, planet.e, planet.L0, planet.n, planet.wbar);
+            return norm360(Math.atan2(p.y - earth.y, p.x - earth.x) * RAD2DEG);
+        }
+
+        const PLANET_ELEMENTS = {
+            mars:    { a: 1.52366231, e: 0.09341233, L0: 355.45332, n: 0.52403295, wbar: 336.04084 },
+            mercury: { a: 0.38709893, e: 0.20563069, L0: 252.25084, n: 4.09233880, wbar: 77.45645  },
+            jupiter: { a: 5.20336301, e: 0.04839266, L0: 34.40438,  n: 0.08309121, wbar: 14.75385  },
+            venus:   { a: 0.72333199, e: 0.00677323, L0: 181.97973, n: 1.60213034, wbar: 131.53298 },
+            saturn:  { a: 9.53707032, e: 0.05415060, L0: 49.94432,  n: 0.03345965, wbar: 92.43194  }
+        };
+
+        function getRahuMeanTropical(jd) {
+            const d = jd - 2451545.0;
+            return norm360(125.04452 - 0.0529537648 * d);
+        }
+
+        function getPlanetSiderealAtJD(key, jd) {
+            const ayan = getLahiriAyanamsha(jd);
+            if (key === 'sun') return norm360(getSunTropical(jd) - ayan);
+            if (key === 'moon') return norm360(getMoonTropical(jd) - ayan);
+            if (key === 'rahu') return norm360(getRahuMeanTropical(jd) - ayan);
+            if (key === 'ketu') return norm360(getRahuMeanTropical(jd) + 180 - ayan);
+            return norm360(getGeoPlanetTropical(jd, PLANET_ELEMENTS[key]) - ayan);
+        }
+
+        function getPlanetSpeedDegPerDay(key, jd) {
+            const dt = key === 'moon' ? 0.05 : (key === 'mercury' ? 0.25 : 0.5);
+            const lon1 = getPlanetSiderealAtJD(key, jd - dt);
+            const lon2 = getPlanetSiderealAtJD(key, jd + dt);
+            let diff = lon2 - lon1;
+            if (diff > 180) diff -= 360;
+            if (diff < -180) diff += 360;
+            return diff / (2 * dt);
+        }
+
+        function getLagnaSidereal(utcDate) {
+            const jd = getJD(utcDate);
+            const lst = norm360(getGMST(jd) + KOLKATA_LON);
+            const eps = getObliquity(jd) * DEG2RAD;
+            const phi = KOLKATA_LAT * DEG2RAD;
+            const ramc = lst * DEG2RAD;
+
+            const y = Math.cos(ramc);
+            const x = -(Math.sin(ramc) * Math.cos(eps) + Math.tan(phi) * Math.sin(eps));
+            const asc = norm360(Math.atan2(y, x) * RAD2DEG);
+            return norm360(asc - getLahiriAyanamsha(jd));
+        }
+
+        function getAllPlanetaryPositions(utcDate) {
+            const jd = getJD(utcDate);
+            const nakSpan = 360 / 27;
+
+            function buildObj(key, name, short, sidLon, speed) {
+                const rashiIdx = Math.floor(sidLon / 30);
+                const degInRashi = sidLon % 30;
+                const nakIdx = Math.floor(sidLon / nakSpan);
+                const pada = Math.floor((sidLon % nakSpan) / (nakSpan / 4)) + 1;
+                const isRetro = (key === 'rahu' || key === 'ketu') ? true : (speed < 0);
+                return {
+                    key, name, short, sidLon, rashiIdx,
+                    rashiName: RASHIS_BN[rashiIdx],
+                    degStr: formatDegMinBN(degInRashi),
+                    nakName: NAKSHATRAS_BN[nakIdx],
+                    nakNum: nakIdx + 1,
+                    pada,
+                    speed,
+                    isRetro
+                };
+            }
+
+            const lagnaSid = getLagnaSidereal(utcDate);
+            const list = [buildObj('lagna', 'লগ্ন', 'লগ্ন', lagnaSid, 1)];
+
+            Object.keys(PLANET_META_BN).forEach(key => {
+                const meta = PLANET_META_BN[key];
+                const sid = getPlanetSiderealAtJD(key, jd);
+                const spd = getPlanetSpeedDegPerDay(key, jd);
+                list.push(buildObj(key, meta.name, meta.short, sid, spd));
+            });
+
+            return list;
+        }
+
+        function getAstroState(utcDate) {
+            const jd = getJD(utcDate);
+            const ayanamsha = getLahiriAyanamsha(jd);
+            const sunTrop = getSunTropical(jd);
+            const moonTrop = getMoonTropical(jd);
+
+            const sunSid = norm360(sunTrop - ayanamsha);
+            const moonSid = norm360(moonTrop - ayanamsha);
+            const lagnaSid = getLagnaSidereal(utcDate);
+
+            const nakshatraSpan = 360 / 27;
+            const nakshatraIdx = Math.floor(moonSid / nakshatraSpan);
+            const nakshatraPada = Math.floor((moonSid % nakshatraSpan) / (nakshatraSpan / 4)) + 1;
+
+            const tithiDiff = norm360(moonTrop - sunTrop);
+            const tithiIdx = Math.floor(tithiDiff / 12);
+            const yogaSum = norm360(sunSid + moonSid);
+            const yogaIdx = Math.floor(yogaSum / (360 / 27));
+
+            return {
+                jd, ayanamsha, sunSid, moonSid, lagnaSid,
+                lagnaIdx: Math.floor(lagnaSid / 30),
+                moonRashiIdx: Math.floor(moonSid / 30),
+                sunRashiIdx: Math.floor(sunSid / 30),
+                nakshatraIdx, nakshatraPada, tithiIdx,
+                paksha: tithiIdx < 15 ? "শুক্লপক্ষ" : "কৃষ্ণপক্ষ",
+                yogaIdx
+            };
+        }
+
+        function findTransition(startUtcMs, direction, checkFn, maxHours = 60, stepMinutes = 15) {
+            const initialVal = checkFn(new Date(startUtcMs));
+            let prev = startUtcMs;
+            let curr = startUtcMs;
+            const stepMs = direction * stepMinutes * 60000;
+            const maxSteps = Math.ceil((maxHours * 60) / stepMinutes);
+
+            for (let i = 0; i < maxSteps; i++) {
+                prev = curr;
+                curr += stepMs;
+                if (checkFn(new Date(curr)) !== initialVal) {
+                    let low = Math.min(prev, curr);
+                    let high = Math.max(prev, curr);
+                    for (let j = 0; j < 12; j++) {
+                        const mid = (low + high) / 2;
+                        const midVal = checkFn(new Date(mid));
+                        if (direction > 0) {
+                            if (midVal === initialVal) low = mid;
+                            else high = mid;
+                        } else {
+                            if (midVal === initialVal) high = mid;
+                            else low = mid;
+                        }
+                    }
+                    return new Date(direction > 0 ? high : low);
+                }
+            }
+            return new Date(curr);
+        }
+
+        function buildLagnaSchedule(nowUtc) {
+            const kolNow = toKolkataDisplayDate(nowUtc);
+            const startOfDayIst = new Date(kolNow.getFullYear(), kolNow.getMonth(), kolNow.getDate(), 0, 0, 0);
+            const startUtcMs = startOfDayIst.getTime() - (5.5 * 3600000) - (nowUtc.getTimezoneOffset() * 60000);
+
+            const schedule = [];
+            let cursorMs = startUtcMs;
+            const endUtcMs = startUtcMs + 24 * 3600000;
+
+            while (cursorMs < endUtcMs) {
+                const state = getAstroState(new Date(cursorMs));
+                const idx = state.lagnaIdx;
+                const endDt = findTransition(cursorMs, 1, d => getAstroState(d).lagnaIdx, 4, 5);
+                schedule.push({
+                    lagnaIdx: idx,
+                    name: RASHIS_BN[idx],
+                    startUtc: new Date(cursorMs),
+                    endUtc: endDt
+                });
+                cursorMs = endDt.getTime() + 60000;
+            }
+            return schedule;
+        }
+
+        // ==========================================
+        // 3. Fast Bisection & Golden-Section Solver
+        // ==========================================
+        function bisectJD(jdA, jdB, predAtA, fn) {
+            let lo = jdA, hi = jdB;
+            for (let i = 0; i < 24; i++) {
+                const mid = 0.5 * (lo + hi);
+                if (fn(mid) === predAtA) lo = mid;
+                else hi = mid;
+            }
+            return 0.5 * (lo + hi);
+        }
+
+        function goldenSectionStation(key, jdA, jdB, findMin) {
+            const phi = (Math.sqrt(5) - 1) / 2;
+            let a = jdA, b = jdB;
+            let c = b - phi * (b - a);
+            let d = a + phi * (b - a);
+            let fc = getPlanetSpeedDegPerDay(key, c);
+            let fd = getPlanetSpeedDegPerDay(key, d);
+
+            for (let i = 0; i < 26; i++) {
+                const cond = findMin ? (fc < fd) : (fc > fd);
+                if (cond) {
+                    b = d; d = c; fd = fc;
+                    c = b - phi * (b - a);
+                    fc = getPlanetSpeedDegPerDay(key, c);
+                } else {
+                    a = c; c = d; fc = fd;
+                    d = a + phi * (b - a);
+                    fd = getPlanetSpeedDegPerDay(key, d);
+                }
+            }
+            return 0.5 * (a + b);
+        }
+
+        function jdToUtcDate(jd) {
+            return new Date((jd - 2440587.5) * 86400000.0);
+        }
+
+        function computePlanetEvents(key, startUtcDate, endUtcDate) {
+            const jdStart = getJD(startUtcDate);
+            const jdEnd = getJD(endUtcDate);
+            const nakSpan = 360 / 27;
+
+            let stepDays = 3.0;
+            if (key === 'moon') stepDays = 0.35;
+            else if (key === 'mercury') stepDays = 0.6;
+            else if (key === 'venus' || key === 'sun' || key === 'mars') stepDays = 1.25;
+
+            const events = [];
+            let prevJD = jdStart;
+            let prevLon = getPlanetSiderealAtJD(key, prevJD);
+            let prevRashi = Math.floor(prevLon / 30);
+            let prevNak = Math.floor(prevLon / nakSpan);
+            let prevSpeed = getPlanetSpeedDegPerDay(key, prevJD);
+            let prevIsRetro = (key === 'rahu' || key === 'ketu') ? true : (prevSpeed < 0);
+
+            const canStation = PLANET_META_BN[key].canStation;
+
+            for (let jd = jdStart + stepDays; jd <= jdEnd + stepDays; jd += stepDays) {
+                const curJD = Math.min(jd, jdEnd);
+                const curLon = getPlanetSiderealAtJD(key, curJD);
+                const curRashi = Math.floor(curLon / 30);
+                const curNak = Math.floor(curLon / nakSpan);
+                const curSpeed = getPlanetSpeedDegPerDay(key, curJD);
+                const curIsRetro = (key === 'rahu' || key === 'ketu') ? true : (curSpeed < 0);
+
+                // 1. Retrograde / Direct Station
+                if (canStation && prevIsRetro !== curIsRetro) {
+                    const stationJD = goldenSectionStation(key, prevJD, curJD, prevIsRetro === false);
+                    const stLon = getPlanetSiderealAtJD(key, stationJD);
+                    const stRashi = Math.floor(stLon / 30);
+                    const isTurningRetro = !prevIsRetro && curIsRetro;
+                    events.push({
+                        type: 'STATION',
+                        stationKind: isTurningRetro ? 'RETROGRADE' : 'DIRECT',
+                        typeLabel: isTurningRetro ? 'বক্রী (Rx)' : 'মার্গী (D)',
+                        jd: stationJD,
+                        utcDate: jdToUtcDate(stationJD),
+                        fromLabel: isTurningRetro ? 'মার্গী' : 'বক্রী',
+                        toLabel: isTurningRetro ? 'বক্রী' : 'মার্গী',
+                        degStr: `${RASHIS_BN[stRashi]} ${formatDegMinBN(stLon % 30)}`,
+                        badgeClass: isTurningRetro ? 'bg-rose-100 text-rose-900 border-rose-300' : 'bg-emerald-100 text-emerald-900 border-emerald-300'
+                    });
+                }
+
+                // 2. Rashi Ingress
+                if (prevRashi !== curRashi) {
+                    const crossJD = bisectJD(prevJD, curJD, prevRashi, j => Math.floor(getPlanetSiderealAtJD(key, j) / 30));
+                    const cLon = getPlanetSiderealAtJD(key, crossJD);
+                    const toR = Math.floor(norm360(cLon + 0.01) / 30);
+                    events.push({
+                        type: 'RASHI',
+                        typeLabel: 'রাশি পরিবর্তন',
+                        jd: crossJD,
+                        utcDate: jdToUtcDate(crossJD),
+                        fromLabel: `${RASHIS_BN[prevRashi]} রাশি`,
+                        toLabel: `${RASHIS_BN[toR]} রাশি`,
+                        degStr: `${RASHIS_BN[toR]} ${formatDegMinBN(cLon % 30)}`,
+                        badgeClass: 'bg-amber-100 text-amber-900 border-amber-300'
+                    });
+                }
+
+                // 3. Nakshatra Change
+                if (prevNak !== curNak) {
+                    const crossJD = bisectJD(prevJD, curJD, prevNak, j => Math.floor(getPlanetSiderealAtJD(key, j) / nakSpan));
+                    const cLon = getPlanetSiderealAtJD(key, crossJD);
+                    const toN = Math.floor(norm360(cLon + 0.005) / nakSpan);
+                    const toR = Math.floor(cLon / 30);
+                    events.push({
+                        type: 'NAKSHATRA',
+                        typeLabel: 'নক্ষত্র পরিবর্তন',
+                        jd: crossJD,
+                        utcDate: jdToUtcDate(crossJD),
+                        fromLabel: `${NAKSHATRAS_BN[prevNak]} (#${toBnDigits(prevNak + 1)})`,
+                        toLabel: `${NAKSHATRAS_BN[toN]} (#${toBnDigits(toN + 1)})`,
+                        degStr: `${RASHIS_BN[toR]} ${formatDegMinBN(cLon % 30)}`,
+                        badgeClass: 'bg-indigo-100 text-indigo-900 border-indigo-300'
+                    });
+                }
+
+                prevJD = curJD;
+                prevLon = curLon;
+                prevRashi = curRashi;
+                prevNak = curNak;
+                prevSpeed = curSpeed;
+                prevIsRetro = curIsRetro;
+
+                if (curJD >= jdEnd) break;
+            }
+
+            events.sort((a, b) => a.jd - b.jd);
+            return events;
+        }
+
+        function formatDurationBetween(jdA, jdB) {
+            const days = Math.max(0, jdB - jdA);
+            if (days < 1) {
+                const hrs = Math.max(1, Math.round(days * 24));
+                return `${toBnDigits(hrs)} ঘণ্টা`;
+            }
+            if (days < 60) {
+                return `${toBnDigits(Math.round(days))} দিন`;
+            }
+            const months = (days / 30.4375).toFixed(1);
+            return `${toBnDigits(months)} মাস`;
+        }
+
+        // ==========================================
+        // 4. Explorer UI State & Rendering
+        // ==========================================
+        let explorerEvents = [];
+        let explorerFilter = 'ALL';
+        let explorerShownLimit = 50;
+        let lastExplorerSummaryText = '';
+
+        function getExplorerStartDate() {
+            const dVal = document.getElementById('explorer-start-date').value || '2026-12-23';
+            const tVal = document.getElementById('explorer-start-time').value || '00:00';
+            const dt = new Date(`${dVal}T${tVal}:00+05:30`);
+            return isNaN(dt.getTime()) ? new Date() : dt;
+        }
+
+        function renderExplorerSnapshot(key, startDate) {
+            const jdRef = getJD(startDate);
+            const sid = getPlanetSiderealAtJD(key, jdRef);
+            const speed = getPlanetSpeedDegPerDay(key, jdRef);
+            const nakSpan = 360 / 27;
+            const rashiIdx = Math.floor(sid / 30);
+            const nakIdx = Math.floor(sid / nakSpan);
+            const pada = Math.floor((sid % nakSpan) / (nakSpan / 4)) + 1;
+            const isRetro = (key === 'rahu' || key === 'ketu') ? true : (speed < 0);
+
+            document.getElementById('snap-current').textContent = `${PLANET_META_BN[key].name}: ${RASHIS_BN[rashiIdx]} ${formatDegMinBN(sid % 30)}`;
+            document.getElementById('snap-motion').textContent = `${NAKSHATRAS_BN[nakIdx]} (#${toBnDigits(nakIdx + 1)}, ${toBnDigits(pada)} পাদ) • ${isRetro ? 'বক্রী (Rx)' : 'মার্গী (D)'}`;
+
+            const upcoming = computePlanetEvents(key, startDate, new Date(startDate.getTime() + 5 * 365.25 * 86400000));
+            const nextNak = upcoming.find(e => e.type === 'NAKSHATRA');
+            const nextRashi = upcoming.find(e => e.type === 'RASHI');
+            const nextStation = upcoming.find(e => e.type === 'STATION');
+
+            document.getElementById('snap-next-nak').textContent = nextNak ? `→ ${nextNak.toLabel}` : '—';
+            document.getElementById('snap-next-nak-time').textContent = nextNak ? `${formatFullIST(nextNak.utcDate)} (${nextNak.degStr})` : '';
+
+            document.getElementById('snap-next-rashi').textContent = nextRashi ? `→ ${nextRashi.toLabel}` : '—';
+            document.getElementById('snap-next-rashi-time').textContent = nextRashi ? `${formatFullIST(nextRashi.utcDate)}` : '';
+
+            document.getElementById('snap-next-station').textContent = nextStation ? `${nextStation.typeLabel}` : 'প্রযোজ্য নয়';
+            document.getElementById('snap-next-station-time').textContent = nextStation ? `${formatFullIST(nextStation.utcDate)} (${nextStation.degStr})` : '';
+
+            lastExplorerSummaryText = `${PLANET_META_BN[key].name} ${RASHIS_BN[rashiIdx]} রাশির ${formatDegMinBN(sid % 30)} ডিগ্রিতে এবং ${NAKSHATRAS_BN[nakIdx]} নক্ষত্রে আছে। ${nextNak ? `পরবর্তী নক্ষত্র পরিবর্তন ${nextNak.toLabel}, ${formatFullIST(nextNak.utcDate)}।` : ''} ${nextRashi ? `পরবর্তী রাশি পরিবর্তন ${nextRashi.toLabel}, ${formatFullIST(nextRashi.utcDate)}।` : ''} ${nextStation ? `পরবর্তী ${nextStation.typeLabel} ${nextStation.degStr} ডিগ্রিতে, ${formatFullIST(nextStation.utcDate)}।` : ''}`;
+        }
+
+        function renderExplorerTable() {
+            const tbody = document.getElementById('explorer-table-body');
+            const filtered = explorerFilter === 'ALL'
+                ? explorerEvents
+                : explorerEvents.filter(e => e.type === explorerFilter);
+
+            const slice = filtered.slice(0, explorerShownLimit);
+            tbody.innerHTML = '';
+
+            if (slice.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-gray-500">এই ফিল্টারে কোনো ঘটনা পাওয়া যায়নি।</td></tr>`;
+            } else {
+                slice.forEach((ev, idx) => {
+                    const nextEv = filtered[idx + 1];
+                    const durText = nextEv ? formatDurationBetween(ev.jd, nextEv.jd) : 'সীমা শেষ';
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-cream-50 text-gray-800';
+                    tr.innerHTML = `
+                        <td class="py-2.5 px-3 whitespace-nowrap">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold border ${ev.badgeClass}">${ev.typeLabel}</span>
+                        </td>
+                        <td class="py-2.5 px-3 font-medium text-maroon-950 whitespace-nowrap">${formatFullIST(ev.utcDate)}</td>
+                        <td class="py-2.5 px-3 font-semibold">${ev.fromLabel} <span class="text-gold-600">→</span> ${ev.toLabel}</td>
+                        <td class="py-2.5 px-3 tabular-nums font-semibold text-gray-900 whitespace-nowrap">${ev.degStr}</td>
+                        <td class="py-2.5 px-3 text-xs text-gray-600 whitespace-nowrap">${durText}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            document.getElementById('explorer-shown-count').textContent = `দেখানো হচ্ছে ${toBnDigits(slice.length)} / মোট ${toBnDigits(filtered.length)}টি ঘটনা`;
+            const loadMoreBtn = document.getElementById('load-more-events-btn');
+            if (filtered.length > explorerShownLimit) {
+                loadMoreBtn.classList.remove('hidden');
+            } else {
+                loadMoreBtn.classList.add('hidden');
+            }
+        }
+
+        function runExplorer() {
+            const key = document.getElementById('explorer-planet').value;
+            const startDate = getExplorerStartDate();
+            const endYear = parseInt(document.getElementById('explorer-end-year').value, 10);
+
+            const endDate = new Date(`${endYear}-12-31T23:59:59+05:30`);
+            if (endDate <= startDate) {
+                endDate.setFullYear(startDate.getFullYear() + 5);
+            }
+
+            document.getElementById('explorer-status').textContent = 'গণনা চলছে...';
+            renderExplorerSnapshot(key, startDate);
+
+            setTimeout(() => {
+                explorerEvents = computePlanetEvents(key, startDate, endDate);
+                explorerShownLimit = 50;
+                renderExplorerTable();
+                document.getElementById('explorer-status').textContent = `${PLANET_META_BN[key].name} • ${toBnDigits(startDate.getFullYear())}–${toBnDigits(endDate.getFullYear())}`;
+            }, 10);
+        }
+
+        // ==========================================
+        // 5. Chart, Cards & Clock Updates
+        // ==========================================
+        let currentAstroSummary = {};
+
+        function updateChart(lagnaIdx, planetsList) {
+            const hlGroup = document.getElementById('chart-highlights');
+            const group = document.getElementById('chart-rashis');
+            hlGroup.innerHTML = '';
+            group.innerHTML = '';
+
+            const housePolygons = [
+                "120,2 240,2 240,120 120,120", "2,2 120,2 120,120", "2,2 120,120 2,120",
+                "2,120 120,120 120,240 2,240", "2,240 120,240 2,358", "120,240 120,358 2,358",
+                "120,240 240,240 240,358 120,358", "240,240 358,358 240,358", "240,240 358,240 358,358",
+                "240,120 358,120 358,240 240,240", "240,120 358,2 358,120", "240,2 358,2 240,120"
+            ];
+
+            const poly = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+            poly.setAttribute("points", housePolygons[lagnaIdx]);
+            poly.setAttribute("fill", "rgba(245, 185, 66, 0.25)");
+            hlGroup.appendChild(poly);
+
+            const positions = [
+                { x: 180, y: 24,  px: 180, py: 50,  label: "মেষ" },
+                { x: 82,  y: 20,  px: 78,  py: 42,  label: "বৃষ" },
+                { x: 30,  y: 66,  px: 40,  py: 86,  label: "মিথুন" },
+                { x: 60,  y: 142, px: 60,  py: 168, label: "কর্কট" },
+                { x: 30,  y: 264, px: 42,  py: 284, label: "সিংহ" },
+                { x: 82,  y: 342, px: 78,  py: 305, label: "কন্যা" },
+                { x: 180, y: 262, px: 180, py: 288, label: "তুলা" },
+                { x: 278, y: 342, px: 280, py: 305, label: "বৃশ্চিক" },
+                { x: 330, y: 264, px: 318, py: 284, label: "ধনু" },
+                { x: 300, y: 142, px: 300, py: 168, label: "মকর" },
+                { x: 330, y: 66,  px: 318, py: 86,  label: "কুম্ভ" },
+                { x: 278, y: 20,  px: 280, py: 42,  label: "মীন" }
+            ];
+
+            const byRashi = Array.from({ length: 12 }, () => []);
+            planetsList.forEach(p => {
+                if (p.key === 'lagna') return;
+                byRashi[p.rashiIdx].push(p.isRetro ? `${p.short}(ব)` : p.short);
+            });
+
+            positions.forEach((pos, idx) => {
+                const isLagna = idx === lagnaIdx;
+                const labelText = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                labelText.setAttribute("x", pos.x);
+                labelText.setAttribute("y", pos.y);
+                labelText.setAttribute("text-anchor", "middle");
+                labelText.setAttribute("fill", isLagna ? "#6b1420" : "#8b4513");
+                labelText.setAttribute("font-size", isLagna ? "11.5" : "10.5");
+                labelText.setAttribute("font-weight", isLagna ? "bold" : "600");
+                labelText.textContent = isLagna ? `${pos.label} • লগ্ন` : pos.label;
+                group.appendChild(labelText);
+
+                const items = byRashi[idx];
+                if (items.length > 0) {
+                    const lines = [];
+                    for (let i = 0; i < items.length; i += 2) lines.push(items.slice(i, i + 2).join(', '));
+                    lines.forEach((line, lIdx) => {
+                        const pt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                        pt.setAttribute("x", pos.px);
+                        pt.setAttribute("y", pos.py + (lIdx * 15));
+                        pt.setAttribute("text-anchor", "middle");
+                        pt.setAttribute("fill", "#2d1810");
+                        pt.setAttribute("font-size", "11");
+                        pt.setAttribute("font-weight", "bold");
+                        pt.textContent = line;
+                        group.appendChild(pt);
+                    });
+                }
+            });
+        }
+
+        function renderPlanetsTable(planetsList) {
+            const tbody = document.getElementById('planets-table-body');
+            tbody.innerHTML = '';
+            planetsList.forEach(p => {
+                const isLagna = p.key === 'lagna';
+                const tr = document.createElement('tr');
+                tr.className = isLagna ? 'bg-gold-400/20 font-bold text-maroon-950' : 'hover:bg-cream-50 text-gray-800';
+                tr.innerHTML = `
+                    <td class="py-2.5 px-3 font-semibold">${p.name}</td>
+                    <td class="py-2.5 px-3">${p.rashiName}</td>
+                    <td class="py-2.5 px-3 tabular-nums">${p.degStr}</td>
+                    <td class="py-2.5 px-3">${p.nakName} <span class="text-xs text-gray-500">(#${toBnDigits(p.nakNum)})</span></td>
+                    <td class="py-2.5 px-3 text-center">${toBnDigits(p.pada)}</td>
+                    <td class="py-2.5 px-3 text-center">
+                        ${isLagna
+                            ? '<span class="text-xs text-maroon-800 font-semibold">—</span>'
+                            : (p.isRetro
+                                ? '<span class="inline-block px-2 py-0.5 text-xs rounded-full bg-maroon-900/10 text-maroon-900 font-bold border border-maroon-900/20">বক্রী (ব)</span>'
+                                : '<span class="inline-block px-2 py-0.5 text-xs rounded-full bg-green-100 text-green-800 font-medium">মার্গী</span>')}
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function refreshPanjikaData() {
+            const nowUtc = new Date();
+            const state = getAstroState(nowUtc);
+            const planetsList = getAllPlanetaryPositions(nowUtc);
+
+            const lagnaStartUtc = findTransition(nowUtc.getTime(), -1, d => getAstroState(d).lagnaIdx, 4, 5);
+            const lagnaEndUtc   = findTransition(nowUtc.getTime(), 1,  d => getAstroState(d).lagnaIdx, 4, 5);
+            const rashiEndUtc   = findTransition(nowUtc.getTime(), 1,  d => getAstroState(d).moonRashiIdx, 70, 30);
+            const nakStartUtc   = findTransition(nowUtc.getTime(), -1, d => getAstroState(d).nakshatraIdx, 32, 20);
+            const nakEndUtc     = findTransition(nowUtc.getTime(), 1,  d => getAstroState(d).nakshatraIdx, 32, 20);
+            const tithiStartUtc = findTransition(nowUtc.getTime(), -1, d => getAstroState(d).tithiIdx, 30, 20);
+            const tithiEndUtc   = findTransition(nowUtc.getTime(), 1,  d => getAstroState(d).tithiIdx, 30, 20);
+            const yogaStartUtc  = findTransition(nowUtc.getTime(), -1, d => getAstroState(d).yogaIdx, 30, 20);
+            const yogaEndUtc    = findTransition(nowUtc.getTime(), 1,  d => getAstroState(d).yogaIdx, 30, 20);
+
+            const lStartIST = toKolkataDisplayDate(lagnaStartUtc);
+            const lEndIST   = toKolkataDisplayDate(lagnaEndUtc);
+            const rEndIST   = toKolkataDisplayDate(rashiEndUtc);
+            const nStartIST = toKolkataDisplayDate(nakStartUtc);
+            const nEndIST   = toKolkataDisplayDate(nakEndUtc);
+            const tStartIST = toKolkataDisplayDate(tithiStartUtc);
+            const tEndIST   = toKolkataDisplayDate(tithiEndUtc);
+            const yStartIST = toKolkataDisplayDate(yogaStartUtc);
+            const yEndIST   = toKolkataDisplayDate(yogaEndUtc);
+
+            const totalLagnaMs = lagnaEndUtc.getTime() - lagnaStartUtc.getTime();
+            const elapsedLagnaMs = nowUtc.getTime() - lagnaStartUtc.getTime();
+            const pct = Math.min(100, Math.max(0, (elapsedLagnaMs / totalLagnaMs) * 100));
+            const remMin = Math.max(0, Math.round((lagnaEndUtc.getTime() - nowUtc.getTime()) / 60000));
+
+            document.getElementById('lagna-name').textContent = `${RASHIS_BN[state.lagnaIdx]} লগ্ন`;
+            document.getElementById('lagna-start').textContent = formatTimeBN(lStartIST);
+            document.getElementById('lagna-end').textContent = formatTimeBN(lEndIST);
+            document.getElementById('lagna-deg').textContent = `${toBnDigits((state.lagnaSid % 30).toFixed(1))}°`;
+            document.getElementById('lagna-progress').style.width = `${pct}%`;
+            document.getElementById('lagna-remaining').textContent = `বাকি: ${toBnDigits(remMin)} মি.`;
+
+            document.getElementById('rashi-name').textContent = `${RASHIS_BN[state.moonRashiIdx]} রাশি`;
+            document.getElementById('rashi-end-text').innerHTML = `থাকবে: <span class="font-bold text-maroon-800">${formatDateTimeShortBN(rEndIST)}</span> পর্যন্ত`;
+            document.getElementById('moon-deg').textContent = `${toBnDigits((state.moonSid % 30).toFixed(1))}°`;
+
+            document.getElementById('nakshatra-num-badge').textContent = `নক্ষত্র #${toBnDigits(state.nakshatraIdx + 1)}`;
+            document.getElementById('nakshatra-name').textContent = NAKSHATRAS_BN[state.nakshatraIdx];
+            document.getElementById('nakshatra-start').textContent = formatDateTimeShortBN(nStartIST);
+            document.getElementById('nakshatra-end').textContent = formatDateTimeShortBN(nEndIST);
+            document.getElementById('nakshatra-pada').textContent = `${toBnDigits(state.nakshatraPada)} পাদ`;
+
+            document.getElementById('paksha-badge').textContent = state.paksha;
+            document.getElementById('tithi-name').textContent = TITHIS_BN[state.tithiIdx];
+            document.getElementById('tithi-start').textContent = formatDateTimeShortBN(tStartIST);
+            document.getElementById('tithi-end').textContent = formatDateTimeShortBN(tEndIST);
+            document.getElementById('ayanamsha-val').textContent = `${toBnDigits(state.ayanamsha.toFixed(2))}°`;
+
+            document.getElementById('yoga-name').textContent = `${YOGAS_BN[state.yogaIdx]} যোগ`;
+            document.getElementById('yoga-start').textContent = formatDateTimeShortBN(yStartIST);
+            document.getElementById('yoga-end').textContent = formatDateTimeShortBN(yEndIST);
+            document.getElementById('sun-rashi').textContent = `${RASHIS_BN[state.sunRashiIdx]} রাশি`;
+
+            updateChart(state.lagnaIdx, planetsList);
+            renderPlanetsTable(planetsList);
+            document.getElementById('chart-center-time').textContent = formatTimeBN(getKolkataNow());
+
+            const schedule = buildLagnaSchedule(nowUtc);
+            const tbody = document.getElementById('lagna-table-body');
+            tbody.innerHTML = '';
+            schedule.forEach(item => {
+                const isCurrent = nowUtc.getTime() >= item.startUtc.getTime() && nowUtc.getTime() < item.endUtc.getTime();
+                const tr = document.createElement('tr');
+                tr.className = isCurrent ? 'bg-gold-400/20 font-bold text-maroon-950' : 'hover:bg-cream-50 text-gray-800';
+                tr.innerHTML = `
+                    <td class="py-2.5 px-3">${item.name} লগ্ন</td>
+                    <td class="py-2.5 px-3">${formatTimeBN(toKolkataDisplayDate(item.startUtc))}</td>
+                    <td class="py-2.5 px-3">${formatTimeBN(toKolkataDisplayDate(item.endUtc))}</td>
+                    <td class="py-2.5 px-3 text-center">
+                        ${isCurrent
+                            ? '<span class="inline-block px-2 py-0.5 text-xs rounded-full bg-maroon-900 text-gold-400">চলছে</span>'
+                            : (nowUtc.getTime() > item.endUtc.getTime()
+                                ? '<span class="text-xs text-gray-400">সমাপ্ত</span>'
+                                : '<span class="text-xs text-gold-600 font-medium">আসছে</span>')}
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            currentAstroSummary = {
+                timeStr: formatTimeBN(getKolkataNow()),
+                lagna: RASHIS_BN[state.lagnaIdx],
+                lagnaEnd: formatTimeBN(lEndIST),
+                rashi: RASHIS_BN[state.moonRashiIdx],
+                rashiEnd: formatDateTimeShortBN(rEndIST),
+                nakshatra: NAKSHATRAS_BN[state.nakshatraIdx],
+                nakshatraEnd: formatDateTimeShortBN(nEndIST),
+                tithi: TITHIS_BN[state.tithiIdx],
+                paksha: state.paksha,
+                tithiEnd: formatDateTimeShortBN(tEndIST),
+                yoga: YOGAS_BN[state.yogaIdx]
+            };
+        }
+
+        function updateClock() {
+            const kolNow = getKolkataNow();
+            const dayName = DAYS_BN[kolNow.getDay()];
+            const dateStr = `${dayName}, ${toBnDigits(kolNow.getDate())} ${MONTHS_BN[kolNow.getMonth()]} ${toBnDigits(kolNow.getFullYear())}`;
+            document.getElementById('live-date').textContent = dateStr;
+
+            const h = String(kolNow.getHours()).padStart(2, '0');
+            const m = String(kolNow.getMinutes()).padStart(2, '0');
+            const s = String(kolNow.getSeconds()).padStart(2, '0');
+            document.getElementById('live-time').textContent = `${toBnDigits(h)}:${toBnDigits(m)}:${toBnDigits(s)} IST`;
+        }
+
+        // ==========================================
+        // 6. Voice Assistant & Listeners
+        // ==========================================
+        let isVoiceActive = false;
+        let nextUpdateTimestamp = null;
+        let countdownInterval = null;
+        let availableVoices = [];
+        let wakeLockObj = null;
+        let audioCtx = null;
+
+        function playChime() {
+            return new Promise((resolve) => {
+                try {
+                    if (!audioCtx) {
+                        const AudioContext = window.AudioContext || window.webkitAudioContext;
+                        audioCtx = new AudioContext();
+                    }
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(528, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.25, audioCtx.currentTime + 0.05);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.9);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.95);
+                    setTimeout(resolve, 750);
+                } catch (e) {
+                    resolve();
+                }
+            });
+        }
+
+        function populateVoiceList() {
+            if (!('speechSynthesis' in window)) return;
+            availableVoices = window.speechSynthesis.getVoices();
+            const select = document.getElementById('voice-select');
+            if (!availableVoices.length) return;
+
+            const currentVal = select.value;
+            select.innerHTML = '';
+
+            const sorted = [...availableVoices].sort((a, b) => {
+                const score = v => v.lang.startsWith('bn') ? 1 : (v.lang.startsWith('hi') ? 2 : (v.lang === 'en-IN' ? 3 : 4));
+                return score(a) - score(b);
+            });
+
+            sorted.forEach(voice => {
+                const opt = document.createElement('option');
+                opt.value = voice.name;
+                let tag = voice.lang.startsWith('bn') ? '★ বাংলা ' : (voice.lang.startsWith('hi') ? '• হিন্দি ' : (voice.lang === 'en-IN' ? '• ভারতীয় ইংরেজি ' : ''));
+                opt.textContent = `${tag}${voice.name} (${voice.lang})`;
+                select.appendChild(opt);
+            });
+
+            if (currentVal && sorted.some(v => v.name === currentVal)) select.value = currentVal;
+        }
+
+        if ('speechSynthesis' in window) {
+            populateVoiceList();
+            window.speechSynthesis.onvoiceschanged = populateVoiceList;
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden && window.speechSynthesis.paused) {
+                    window.speechSynthesis.resume();
+                }
+            });
+        }
+
+        function getSelectedVoice() {
+            const selectName = document.getElementById('voice-select').value;
+            if (selectName) {
+                const chosen = availableVoices.find(v => v.name === selectName);
+                if (chosen) return chosen;
+            }
+            return availableVoices.find(v => v.lang === 'bn-IN')
+                || availableVoices.find(v => v.lang === 'bn-BD')
+                || availableVoices.find(v => v.lang.startsWith('bn'))
+                || availableVoices.find(v => v.lang.startsWith('hi'))
+                || availableVoices.find(v => v.lang === 'en-IN')
+                || availableVoices[0];
+        }
+
+        function showFeedback(msg) {
+            const box = document.getElementById('speech-feedback');
+            document.getElementById('speech-feedback-text').textContent = msg;
+            box.classList.remove('hidden');
+        }
+
+        function hideFeedback() {
+            document.getElementById('speech-feedback').classList.add('hidden');
+        }
+
+        async function speakText(text) {
+            if (!('speechSynthesis' in window)) {
+                showFeedback('আপনার ব্রাউজার ভয়েস সাপোর্ট করে না।');
+                return;
+            }
+            window.speechSynthesis.cancel();
+            if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+            if (document.getElementById('chime-toggle').checked) await playChime();
+
+            const utter = new SpeechSynthesisUtterance(text);
+            const voice = getSelectedVoice();
+            if (voice) { utter.voice = voice; utter.lang = voice.lang; }
+            else utter.lang = 'bn-IN';
+            utter.rate = 0.92;
+            utter.onstart = () => showFeedback(`ভয়েস চলছে (${utter.lang}): "${text.slice(0, 65)}..."`);
+            utter.onend = () => hideFeedback();
+            utter.onerror = (e) => showFeedback(`ভয়েস চালু হয়নি (${e.error})। Chrome/Edge ব্রাউজারে ফাইলটি খুলে চেষ্টা করুন।`);
+            window.speechSynthesis.speak(utter);
+        }
+
+        function speakFullAnnouncement() {
+            refreshPanjikaData();
+            const s = currentAstroSummary;
+            if (!s.lagna) return;
+            const text = `নমস্কার। এখন সময় ${s.timeStr}। কলকাতার সময় অনুযায়ী এখন ${s.lagna} লগ্ন চলছে, যা শেষ হবে ${s.lagnaEnd}। বর্তমানে চন্দ্র ${s.rashi} রাশিতে অবস্থান করছেন, যা থাকবে ${s.rashiEnd} পর্যন্ত। এখন ${s.nakshatra} নক্ষত্র চলছে, যা শেষ হবে ${s.nakshatraEnd}। তিথি হলো ${s.paksha} ${s.tithi}, যা শেষ হবে ${s.tithiEnd}। এবং আজকের যোগ হলো ${s.yoga}।`;
+            speakText(text);
+        }
+
+        function resetCountdown() {
+            const mins = parseInt(document.getElementById('interval-select').value, 10);
+            nextUpdateTimestamp = Date.now() + (mins * 60 * 1000);
+        }
+
+        function updateCountdownUI() {
+            const timerEl = document.getElementById('next-update-timer');
+            if (!isVoiceActive || !nextUpdateTimestamp) {
+                timerEl.textContent = '--:--';
+                return;
+            }
+            const diffMs = nextUpdateTimestamp - Date.now();
+            if (diffMs <= 0) {
+                speakFullAnnouncement();
+                resetCountdown();
+            } else {
+                const totalSec = Math.floor(diffMs / 1000);
+                const h = Math.floor(totalSec / 3600);
+                const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+                const s = String(totalSec % 60).padStart(2, '0');
+                timerEl.textContent = h > 0 ? `${toBnDigits(h)}:${toBnDigits(m)}:${toBnDigits(s)}` : `${toBnDigits(m)}:${toBnDigits(s)}`;
+            }
+        }
+
+        document.getElementById('toggle-voice-btn').addEventListener('click', function() {
+            isVoiceActive = !isVoiceActive;
+            const badge = document.getElementById('voice-status-badge');
+            if (isVoiceActive) {
+                this.innerHTML = `<i data-lucide="stop-circle" class="w-5 h-5 text-gold-400"></i><span>ভয়েস আপডেট বন্ধ করুন</span>`;
+                this.classList.add('pulse-ring');
+                badge.textContent = "চালু আছে (হ্যান্ডস-ফ্রি)";
+                badge.className = "text-xs px-2.5 py-0.5 rounded-full bg-green-100 text-green-800 font-bold border border-green-300";
+                speakFullAnnouncement();
+                resetCountdown();
+                countdownInterval = setInterval(updateCountdownUI, 1000);
+            } else {
+                this.innerHTML = `<i data-lucide="play-circle" class="w-5 h-5 text-gold-400"></i><span>ভয়েস আপডেট চালু করুন</span>`;
+                this.classList.remove('pulse-ring');
+                badge.textContent = "বন্ধ আছে";
+                badge.className = "text-xs px-2.5 py-0.5 rounded-full bg-gray-200 text-gray-700 font-semibold";
+                window.speechSynthesis.cancel();
+                hideFeedback();
+                clearInterval(countdownInterval);
+                nextUpdateTimestamp = null;
+                updateCountdownUI();
+            }
+            lucide.createIcons();
+        });
+
+        document.getElementById('speak-now-btn').addEventListener('click', speakFullAnnouncement);
+        document.getElementById('test-voice-btn').addEventListener('click', () => speakText('নমস্কার, যুগান্ত শাস্ত্রী লাইভ পঞ্জিকার ভয়েস টেস্ট সফল হয়েছে।'));
+        document.getElementById('interval-select').addEventListener('change', () => { if (isVoiceActive) resetCountdown(); });
+
+        document.getElementById('wakelock-toggle').addEventListener('change', async function() {
+            if (this.checked) {
+                try {
+                    if ('wakeLock' in navigator) {
+                        wakeLockObj = await navigator.wakeLock.request('screen');
+                        wakeLockObj.addEventListener('release', () => { if (this.checked) this.checked = false; });
+                    }
+                } catch (err) { this.checked = false; }
+            } else if (wakeLockObj) {
+                await wakeLockObj.release();
+                wakeLockObj = null;
+            }
+        });
+
+        // Explorer Event Listeners
+        document.getElementById('run-explorer-btn').addEventListener('click', runExplorer);
+        document.getElementById('explorer-planet').addEventListener('change', runExplorer);
+        document.getElementById('explorer-end-year').addEventListener('change', runExplorer);
+
+        document.querySelectorAll('.jump-year-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const yr = parseInt(btn.dataset.jumpYear, 10);
+                document.getElementById('explorer-start-date').value = `${yr}-01-01`;
+                document.getElementById('explorer-start-time').value = '00:00';
+                const endSel = document.getElementById('explorer-end-year');
+                const targetEnd = Math.min(2099, Math.max(parseInt(endSel.value, 10) || 2099, yr + 4));
+                endSel.value = String(targetEnd);
+                runExplorer();
+            });
+        });
+
+        document.getElementById('next-event-jump-btn').addEventListener('click', () => {
+            const nextEv = explorerEvents[0];
+            if (!nextEv) return;
+            const ist = toKolkataDisplayDate(new Date(nextEv.utcDate.getTime() + 60000));
+            const yyyy = ist.getFullYear();
+            const mm = String(ist.getMonth() + 1).padStart(2, '0');
+            const dd = String(ist.getDate()).padStart(2, '0');
+            const hh = String(ist.getHours()).padStart(2, '0');
+            const min = String(ist.getMinutes()).padStart(2, '0');
+            document.getElementById('explorer-start-date').value = `${yyyy}-${mm}-${dd}`;
+            document.getElementById('explorer-start-time').value = `${hh}:${min}`;
+            runExplorer();
+        });
+
+        document.getElementById('load-more-events-btn').addEventListener('click', () => {
+            explorerShownLimit += 50;
+            renderExplorerTable();
+        });
+
+        document.getElementById('extend-horizon-btn').addEventListener('click', () => {
+            const sel = document.getElementById('explorer-end-year');
+            const cur = parseInt(sel.value, 10) || 2099;
+            const nextYr = cur + 10;
+            if (!Array.from(sel.options).some(o => parseInt(o.value, 10) === nextYr)) {
+                const opt = document.createElement('option');
+                opt.value = String(nextYr);
+                opt.textContent = `${toBnDigits(nextYr)} পর্যন্ত`;
+                sel.appendChild(opt);
+            }
+            sel.value = String(nextYr);
+            runExplorer();
+        });
+
+        document.querySelectorAll('.filter-chip').forEach(btn => {
+            btn.addEventListener('click', () => {
+                explorerFilter = btn.dataset.filter;
+                explorerShownLimit = 50;
+                document.querySelectorAll('.filter-chip').forEach(b => {
+                    b.className = 'filter-chip px-3.5 py-1.5 rounded-full text-xs font-bold bg-cream-100 text-maroon-900 border border-gold-500/40';
+                });
+                btn.className = 'filter-chip px-3.5 py-1.5 rounded-full text-xs font-bold bg-maroon-900 text-gold-400';
+                renderExplorerTable();
+            });
+        });
+
+        document.getElementById('speak-planet-btn').addEventListener('click', () => {
+            if (lastExplorerSummaryText) speakText(lastExplorerSummaryText);
+        });
+
+        window.onload = function() {
+            const kolNow = getKolkataNow();
+            const yyyy = kolNow.getFullYear();
+            const mm = String(kolNow.getMonth() + 1).padStart(2, '0');
+            const dd = String(kolNow.getDate()).padStart(2, '0');
+            const hh = String(kolNow.getHours()).padStart(2, '0');
+            const min = String(kolNow.getMinutes()).padStart(2, '0');
+            document.getElementById('explorer-start-date').value = `${yyyy}-${mm}-${dd}`;
+            document.getElementById('explorer-start-time').value = `${hh}:${min}`;
+
+            updateClock();
+            refreshPanjikaData();
+            populateVoiceList();
+            runExplorer();
+
+            setInterval(updateClock, 1000);
+            setInterval(refreshPanjikaData, 60000);
+        };
+    </script>
+</body>
+</html>
+```
